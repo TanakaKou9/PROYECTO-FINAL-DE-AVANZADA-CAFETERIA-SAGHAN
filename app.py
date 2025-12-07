@@ -2,6 +2,12 @@ from flask import Flask, render_template
 import webbrowser
 import threading
 from database.init_db import crear_bd, guardar_productos
+from routes.finalizar_compra_route import finalizar_carrito_bp
+from routes.carrito_route import carrito_bp
+from routes.agregar_carrito_route import agregar_carrito_bp
+from routes.estado_route import estado_bp
+from routes.menu_route import menu_bp
+from routes.eliminar_producto_carrito_route import eliminar_bp
 
 # APP
 
@@ -9,6 +15,13 @@ from database.init_db import crear_bd, guardar_productos
 app = Flask(__name__)
 app.secret_key = "clave-super-secreta"
 
+# REGISTRAR BLUEPRINTS
+app.register_blueprint(agregar_carrito_bp)
+app.register_blueprint(carrito_bp)
+app.register_blueprint(eliminar_bp)
+app.register_blueprint(estado_bp)
+app.register_blueprint(finalizar_carrito_bp)
+app.register_blueprint(menu_bp)
 
 
 # RUTA PRINCIPAL

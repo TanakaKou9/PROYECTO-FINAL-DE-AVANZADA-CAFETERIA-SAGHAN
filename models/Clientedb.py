@@ -1,5 +1,5 @@
 from sqlalchemy import Column, String
-from init_db import Base
+from database.init_db import Base
 
 
 class ClienteDB(Base):

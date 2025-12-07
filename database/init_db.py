@@ -1,6 +1,6 @@
 from sqlalchemy.orm import declarative_base
 from sqlalchemy.exc import SQLAlchemyError
-from models.Producto import ProductoDB
+from models.Productodb import ProductoDB
 from database import SessionLocal, engine
 
 Base = declarative_base()

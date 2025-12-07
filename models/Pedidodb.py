@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from datetime import datetime
-from init_db import Base
+from database.init_db import Base
 
 
 class PedidoDB(Base):

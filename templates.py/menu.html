@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - Cafetería Saghan</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: #FFF7ED;
+            color: #4E3629;
+        }
+
+                /* NAVBAR */
+        nav {
+            background: #9C684A;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .nav-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 400;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFE7D0;
+        }
+
+        /* Burger button */
+        #menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+        }
+
+
+
+        #mobile-menu a {
+            color: white;
+            padding: 10px 0;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        #mobile-menu a:hover {
+            color: #4E3629;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            #menu-btn {
+                display: block;
+            }
+
+        }
+        header {
+            background: linear-gradient(135deg, #C7A17A, #9C684A);
+            padding: 25px 0;
+            text-align: center;
+            color: #FFF7ED;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #FFF;
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 18px rgba(0,0,0,0.25);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        h3 {
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            font-weight: 300;
+        }
+
+        .precio {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #9C684A;
+            margin: 10px 0;
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;        /* Puedes subirlo a 200 o 220 si quieres más alto */
+            object-fit: cover;    /* Recorta la imagen sin deformarla */
+            border-radius: 10px 10px 0 0;
+        }
+
+        button {
+            background-color: #9C684A;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #FFF7ED;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+
+        button:hover {
+            background-color: #7b4e38;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6b4e3f;
+        }
+
+            #toast-container {
+            position: fixed;
+            top: 70px;     
+            right: 20px;  
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: #9C684A;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            font-size: 0.95rem;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            min-width: 220px;
+        }
+
+
+        .toast.success { background: #5cb85c; }
+        .toast.error   { background: #d9534f; }
+        .toast.info    { background: #5bc0de; }
+        
+        .toast .contador {
+            background: #4CAF50;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 8px;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+            
+    </style>
+</head>
+
+<body>
+<div id="toast-container"></div>
+
+{% with mensajes_flash = get_flashed_messages(with_categories=true) %}
+  {% if mensajes_flash %}
+    <script>
+     
+      const mensajes = {{ mensajes_flash | tojson() | safe }}; //Se presenta error porque el visual studio code no reconoce bien los jinja tags
+      
+      mensajes.forEach(msg => {
+          const categoria = msg[0];
+          const mensaje   = msg[1];
+
+          const toast = document.createElement("div");
+          toast.className = `toast ${categoria}`;
+          toast.textContent = mensaje;
+
+          document.getElementById("toast-container").appendChild(toast);
+
+          setTimeout(() => {
+              toast.style.opacity = "0";
+              setTimeout(() => toast.remove(), 500);
+          }, 3000);
+      });
+    </script>
+  {% endif %}
+{% endwith %}
+
+<script>
+    // Guardar scroll antes de salir de la página
+    window.addEventListener("beforeunload", function () {
+        localStorage.setItem("scrollpos", window.scrollY);
+    });
+
+    // Restaurar scroll al cargar la página
+    window.addEventListener("load", function () {
+        const scrollpos = localStorage.getItem("scrollpos");
+        if (scrollpos !== null) {
+            window.scrollTo(0, parseInt(scrollpos));
+        }
+    });
+</script>
+
+
+    
+        <!-- NAVBAR -->
+    <nav>
+        <div class="nav-title">☕ Cafetería Saghan</div>
+
+        <div class="nav-links">
+            <a href="/">Inicio</a>
+            <a href="/menu">Menú</a>
+            <a href="/carrito">Carrito</a>
+            <a href="/pedido">Pedido</a>
+        </div>
+
+    </nav>
+
+    <header>
+        <h1>Menú</h1>
+    </header>
+
+    <div class="container">
+
+        <div class="grid">
+
+            <!-- Producto 1 -->
+            <div class="card">
+                <img src="https://res.cloudinary.com/swissmilk/image/fetch/ar_16:10,g_auto,w_2592,c_fill,f_auto,q_auto,fl_progressive/https://api.swissmilk.ch/wp-content/uploads/2019/06/cappuccino-2560x1690.jpg" alt="Cappuccino">
+                <h3>Cappuccino</h3>
+                <p>Café suave con espuma cremosa.</p>
+                <p class="precio">$8.000</p>
+                <button onclick="window.location.href='/agregar/1'">Agregar al Carrito</button>
+          
+            </div>
+
+
+
+            <!-- Producto 2 -->
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRobgZO6bF3mJnV0MWjCT9N6K30_a0-J9oblQ&s" alt="Latte">
+                <h3>Latte</h3>
+                <p>Deliciosa mezcla de leche y café.</p>
+                <p class="precio">$7.500</p>
+                <button onclick="window.location.href='/agregar/2'">Agregar al Carrito</button>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="card">
+                <img src="https://cdn7.kiwilimon.com/recetaimagen/36987/960x640/46351.jpg.jpg" alt="Moca">
+                <h3>Moca</h3>
+                <p>Perfecto balance de chocolate y café.</p>
+                <p class="precio">$9.000</p>
+                <button onclick="window.location.href='/agregar/3'">Agregar al Carrito</button>
+   
+            </div>
+
+          
+
+            <!-- Producto 5 -->
+            <div class="card">
+                <img src="https://peopleenespanol.com/thmb/8vzve3hmeCgC-SVqkvAmuXnMMBE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/cheesecake-facil-con-leche-condensada-2000-4160526441114bf3ad8f3409586a2c8a.jpg" alt="Cheesecake">
+                <h3>Cheesecake</h3>
+                <p>Clásico y suave, con toque dulce.</p>
+                <p class="precio">$11.000</p>
+                <button onclick="window.location.href='/agregar/4'">Agregar al Carrito</button>
+
+            </div>
+            
+            <!-- Producto 6 -->
+            <div class="card">
+                <img src="https://www.okidokiasianmarket.com/cdn/shop/files/dc04df_09c892ac03ed4be3b17b71afcc2b24a0_mv2.jpg?v=1760997651&width=480" alt="Leche de Fresa">
+                <h3>Leche de Fresa</h3>
+                <p>Refrescante leche con sabor a fresa.</p>
+                <p class="precio">$6.000</p>
+                <button onclick="window.location.href='/agregar/5'">Agregar al Carrito</button>
+
+            </div>
+
+            <!-- Producto 7 -->
+            <div class="card">
+                <img src="https://www.modernfarmhouseeats.com/wp-content/uploads/2022/02/starbucks-iced-matcha-latte-8.jpg" alt="Matcha Latte">
+                <h3>Matcha Latte</h3>
+                <p>Sedoso Latte hecho con Matcha de calidad.</p>
+                <p class="precio">$8.000</p>
+                <button onclick="window.location.href='/agregar/6'">Agregar al Carrito</button>
+
+            </div>
+
+            <!-- Producto 8 -->
+            <div class="card">
+                <img src="https://www.pizzaspiccolo.com.co//wp-content/uploads/2024/01/pizzas-piccolo-postre-malteada-frutos_rojos.jpg" alt="Malteada de Frutos Rojos">
+                <h3>Malteada de Frutos</h3>
+                <p>Malteada con el sabor de bayas.</p>
+                <p class="precio">$9.000</p>
+                <button onclick="window.location.href='/agregar/7'">Agregar al Carrito</button>
+
+            </div>
+
+            <!-- Producto 9 -->
+            <div class="card">
+                <img src="https://tienda.customculinary.co/cdn/shop/products/te-durazno-chefs-own_2_1b333482-3c8e-47a8-8987-ff1e0153507d.jpg?v=1712090554&width=720" alt="Té Helado de Durazno">
+                <h3>Té Helado de Durazno</h3>
+                <p>Refrescante té con sabor a durazno.</p>
+                <p class="precio">$5.500</p>
+                <button onclick="window.location.href='/agregar/8'">Agregar al Carrito</button>
+
+            </div>
+
+            <!-- Producto 4 -->
+
+            <div class="card">
+                <img src="https://www.nutella.com/mx/sites/nutella20_mx/files/styles/scale_width_970/public/2020-11/nutella-april-croissant-french-toast.jpg?t=1764751818" alt="Croissant">
+                <h3>Croissant</h3>
+                <p>Hojaldre francés recién horneado.</p>
+                <p class="precio">$5.000</p>
+                <button onclick="window.location.href='/agregar/9'">Agregar al Carrito</button>
+
+            </div>
+            <!-- Producto 10 -->
+            <div class="card">
+                <img src="https://jessiebakescakes.com/wp-content/uploads/2022/09/Funfetti-Cupcakes-6.jpg" alt="Cupcake">
+                <h3>Cupcake</h3>
+                <p>Alegra tu dia con un Cupcake.</p>
+                <p class="precio">$5.000</p>
+                <button onclick="window.location.href='/agregar/10'">Agregar al Carrito</button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Cafetería Saghan — Hecho con ♥ para mejorar tu día.
+    </footer>
+
+</body>
+</html>
