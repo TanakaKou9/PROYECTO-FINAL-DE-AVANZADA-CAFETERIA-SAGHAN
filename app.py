@@ -8,6 +8,7 @@ from routes.agregar_carrito_route import agregar_carrito_bp
 from routes.estado_route import estado_bp
 from routes.menu_route import menu_bp
 from routes.eliminar_producto_carrito_route import eliminar_bp
+from routes.pedido_route import pedido_bp
 
 # APP
 
@@ -22,6 +23,7 @@ app.register_blueprint(eliminar_bp)
 app.register_blueprint(estado_bp)
 app.register_blueprint(finalizar_carrito_bp)
 app.register_blueprint(menu_bp)
+app.register_blueprint(pedido_bp)
 
 
 # RUTA PRINCIPAL

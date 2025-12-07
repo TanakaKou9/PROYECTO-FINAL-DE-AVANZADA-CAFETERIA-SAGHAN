@@ -1,6 +1,6 @@
 from flask import jsonify, Blueprint
 from models.Pedidodb import PedidoDB
-from database.database import SessionLocal
+from database.init_db import SessionLocal
 
 
 estado_bp = Blueprint("estado", __name__)

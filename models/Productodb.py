@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Float
-from database.init_db import Base
+from database.base import Base   # ← ESTE ES EL IMPORT CORRECTO
 
 class ProductoDB(Base):
     __tablename__ = "productos"

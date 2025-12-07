@@ -1,8 +1,7 @@
 from flask import render_template, Blueprint
 
-
 menu_bp = Blueprint("menu", __name__)
 
-@menu_bp.route("/menu/<int:id_pedido>")
+@menu_bp.route("/menu")
 def menu():
     return render_template('menu.html')

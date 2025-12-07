@@ -1,9 +1,9 @@
 from sqlalchemy import Column, Integer, Float,  ForeignKey
 from sqlalchemy.orm import relationship
-from init_db import Base
+from database.base import Base
 
 
-class Producto_PedidoDB():
+class Producto_PedidoDB(Base):
     __tablename__ = "pedido_detalles"
 
     id_detalle = Column(Integer, primary_key=True, autoincrement=True)
@@ -14,5 +14,5 @@ class Producto_PedidoDB():
     cantidad = Column(Integer, nullable=False)
     subtotal = Column(Float, nullable=False)
 
-    pedido = relationship("PedidoDB", back_populates="detalles")
+    pedido = relationship("PedidoDB", back_populates="producto_pedido")
     producto = relationship("ProductoDB")

@@ -1,9 +1,9 @@
 from flask import  render_template, session, Blueprint, request, redirect, flash
 from datetime import datetime
-from services.Operaciones_carrito import Operaciones_carrito
+from services.Operaciones_carrito import finalizar_compra_carrito
 
 
-finalizar_carrito_bp = Blueprint("carrito", __name__)
+finalizar_carrito_bp = Blueprint("finalizar_carrito", __name__)
 
 @finalizar_carrito_bp.route('/finalizar_compra', methods=['POST'])
 
@@ -33,8 +33,7 @@ def finalizar_compra():
         })
         
     # Llamar al servicio con los datos
-    operaciones = Operaciones_carrito()
-    pedido, exito = operaciones.finalizar_compra(carrito, cedula, nombre, direccion, telefono, pago, total)
+    pedido, exito = finalizar_compra_carrito(carrito, cedula, nombre, direccion, telefono, pago, total)
     if not exito:
         flash("Error al procesar el pedido", "error")
         return redirect("/menu")

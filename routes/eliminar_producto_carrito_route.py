@@ -1,5 +1,5 @@
 from flask import request, jsonify, session, Blueprint
-from services.Operaciones_carrito import Operaciones_carrito
+from services.Operaciones_carrito import eliminar_producto
 
 eliminar_bp = Blueprint("/carrito", __name__)
 
@@ -10,8 +10,7 @@ def eliminar():
 
     carrito = session.get("carrito", {})
 
-    operaciones = Operaciones_carrito()
-    carrito_modificado, ok = operaciones.eliminar(carrito, producto_id)
+    carrito_modificado, ok = eliminar_producto(carrito, producto_id)
 
     # Actualiza la sesión con el carrito modificado (Flask)
     session["carrito"] = carrito_modificado

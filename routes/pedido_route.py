@@ -3,7 +3,7 @@ from flask import render_template, session, Blueprint
 
 pedido_bp = Blueprint("pedido", __name__)
 
-@pedido_bp.route("/pedido/<int:id_pedido>")
+@pedido_bp.route("/pedido")
 def pedido():
     carrito = session.get('carrito', {})
     total = sum(item["precio"] * item["cantidad"] for item in carrito.values())

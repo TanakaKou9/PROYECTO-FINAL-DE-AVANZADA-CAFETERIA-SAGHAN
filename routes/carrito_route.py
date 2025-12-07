@@ -1,5 +1,4 @@
 from flask import render_template, session, Blueprint
-import app
 
 carrito_bp = Blueprint("carrito", __name__)
 

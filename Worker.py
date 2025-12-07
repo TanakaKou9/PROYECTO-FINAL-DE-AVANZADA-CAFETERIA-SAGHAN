@@ -1,7 +1,8 @@
 import threading
 import time
 import random
-from database import SessionLocal, PedidoDB
+from database.init_db import SessionLocal
+from models.Pedidodb import PedidoDB
 from sqlalchemy.exc import SQLAlchemyError
 
 # Cola de pedidos pendientes

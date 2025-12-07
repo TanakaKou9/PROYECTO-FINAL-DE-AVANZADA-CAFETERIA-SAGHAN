@@ -1,7 +1,10 @@
 
-from database import SessionLocal, PedidoDetalle, ClienteDB, PedidoDB
+from database.init_db import SessionLocal
+from models.Clientedb import ClienteDB
+from models.Pedidodb import PedidoDB
+from models.Producto_Pedidodb import Producto_PedidoDB
 from datetime import datetime
-from models import ProductoDB
+from models.Productodb import ProductoDB
 from Worker import agregar_a_cola
 
 
@@ -28,8 +31,7 @@ def agregar_carrito_service(producto_id, carrito):
     return carrito[str_id]
 
 
-def eliminar(self, carrito, producto_id):
-        
+def eliminar_producto(carrito, producto_id):
         if producto_id in carrito:
             carrito[producto_id]["cantidad"] -= 1
             # Si llega a 0, se elimina del carrito
@@ -40,52 +42,51 @@ def eliminar(self, carrito, producto_id):
 
 
 
-def finalizar_compra(nombre, direccion, telefono, cedula, pago, fecha):
-
-    def finalizar_compra(self, carrito, cedula, nombre, direccion, telefono, pago, total):
-        db = SessionLocal()
-        try:
-            # Buscar o crear cliente
-            cliente = db.query(ClienteDB).filter_by(id_cliente=cedula).first()
-            if not cliente:
-                cliente = ClienteDB(
-                    id_cliente=cedula,
-                    nombre=nombre,
-                    direccion=direccion,
-                    telefono=telefono
-                )
-                db.add(cliente)
-                db.commit()
-                db.refresh(cliente)
-            # Crear pedido
-            pedido = PedidoDB(
-                fecha=datetime.now(),
-                metodo_pago=pago,
-                total=total,
-                estado="En cola",
-                cliente=cliente
+def finalizar_compra_carrito(carrito, nombre, direccion, telefono, cedula, pago, total):
+    db = SessionLocal()
+    fecha = datetime.now()
+    try:
+        # Buscar o crear cliente
+        cliente = db.query(ClienteDB).filter_by(id_cliente=cedula).first()
+        if not cliente:
+            cliente = ClienteDB(
+                id_cliente=cedula,
+                nombre=nombre,
+                direccion=direccion,
+                telefono=telefono
             )
-            db.add(pedido)
+            db.add(cliente)
             db.commit()
-            db.refresh(pedido)
-            # Guardar detalles en la BD
-            for producto_id_str, item in carrito.items():
-                detalle = PedidoDetalle(
-                    id_pedido=pedido.id_pedido,
-                    id_producto=int(producto_id_str),
-                    cantidad=item["cantidad"],
-                    subtotal=item["precio"] * item["cantidad"]
-                )
-                db.add(detalle)
-            db.commit()
-            # Enviar pedido a la cola
-            agregar_a_cola(pedido.id_pedido, callback=print)
-            return pedido, True  # Retorna el pedido y éxito
-        except Exception as e:
-            print(f"Error en finalizar_compra: {e}")
-            db.rollback()
-            return None, False  # Retorna None y fallo
-        finally:
-            db.close()
+            db.refresh(cliente)
+        # Crear pedido
+        pedido = PedidoDB(
+            fecha=datetime.now(),
+            metodo_pago=pago,
+            total=total,
+            estado="En cola",
+            cliente=cliente
+        )
+        db.add(pedido)
+        db.commit()
+        db.refresh(pedido)
+        # Guardar detalles en la BD
+        for producto_id_str, item in carrito.items():
+            detalle = Producto_PedidoDB(
+                id_pedido=pedido.id_pedido,
+                id_producto=int(producto_id_str),
+                cantidad=item["cantidad"],
+                subtotal=item["precio"] * item["cantidad"]
+            )
+            db.add(detalle)
+        db.commit()
+        # Enviar pedido a la cola
+        agregar_a_cola(pedido.id_pedido, callback=print)
+        return pedido, True  # Retorna el pedido y éxito
+    except Exception as e:
+        print(f"Error en finalizar_compra: {e}")
+        db.rollback()
+        return None, False  # Retorna None y fallo
+    finally:
+        db.close()
 
     

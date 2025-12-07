@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from datetime import datetime
-from database.init_db import Base
+from database.base import Base
 
 
 class PedidoDB(Base):
@@ -18,4 +18,4 @@ class PedidoDB(Base):
     cliente = relationship("ClienteDB", backref="pedidos")
 
     # Relación con detalles del pedido
-    producto_pedido = relationship("Producto_Pedidodb", back_populates="pedido")
+    producto_pedido = relationship("Producto_PedidoDB", back_populates="pedido")
